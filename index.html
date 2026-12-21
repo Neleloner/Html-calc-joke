@@ -3,6 +3,25 @@
 
 	<head>
 		<title>The calculator thing</title>
+		<style>
+			body {
+				background-color: darkblue;
+				color: white
+			}
+
+			a,
+			a:visited {
+				color: cornflowerblue;
+			}
+
+			a:hover {
+				color: cadetblue;
+			}
+
+			a:active {
+				color: cadetblue;
+			}
+		</style>
 	</head>
 
 
@@ -71,7 +90,14 @@
 			<p style="color:crimson; font-size:500%;">Are you still going ?!</p>
 			<p style="font-size: 10000%;">ㅤ</p>
 			<p style="color:green; font-size:500%;">Fine... You deserve it for your hard work...</p>
-			<button style="width:150; height:75;">I am a not robot</button>
+			<button style="width:150; height:75;" onclick="robot_confirm();">I am not robot</button>
+		</div>
+
+		<div id="Robot_passed">
+			<p>Ok bro, you won..</p>
+			<p>If you have not noticed it is just a JOKE!</p>
+			<p>Please follow and star on github </p><a
+				href="https://github.com/Neleloner/Html-calc-joke"><b>Here</b></a>
 		</div>
 
 		<div id="Robot_true">
@@ -79,6 +105,14 @@
 				width='128' height='192' frameborder='0' allowfullscreen></iframe>
 			<p style="font-size: 200%; color: red; background-color: rgb(94, 0, 0)">Oh come on you pressed "I AM A
 				ROBOT"</p>
+		</div>
+
+		<div style="font-size: 14;">
+			<center>
+				<p>Follow and star on github</p>
+				</p><a href="https://github.com/Neleloner/Html-calc-joke"><b>Here</b></a>
+				<p>Made by neleloner with love.</p><a href="https://github.com/Neleloner"><b>Github</b></a>
+			</center>
 		</div>
 
 		<script>
@@ -90,6 +124,8 @@
 			document.getElementById("Payment_Process_Msg").style.display = "none";
 			document.getElementById("Payment_LazyDev").style.display = "none";
 			document.getElementById("Robot_true").style.display = "none";
+			document.getElementById("Robot_passed").style.display = "none";
+
 			function submit() {
 				console.log("Submitting data");
 				document.getElementById("Failed").style.display = "none";
@@ -122,6 +158,15 @@
 				document.getElementById("Robot_true").style.display = "inline-block";
 				document.getElementById("Payment_LazyDev").style.display = "none";
 				await delay(3000);
+				document.getElementById("Failed").style.display = "none";
+				document.getElementById("Pay").style.display = "none";
+				document.getElementById("Continue_Payment").style.display = "none";
+				document.getElementById("Payment_Process_Msg").style.display = "none";
+				document.getElementById("Payment_LazyDev").style.display = "none";
+				document.getElementById("Robot_true").style.display = "none";
+			}
+			function robot_confirm() {
+				document.getElementById("Robot_passed").style.display = "inline-block";
 				document.getElementById("Failed").style.display = "none";
 				document.getElementById("Pay").style.display = "none";
 				document.getElementById("Continue_Payment").style.display = "none";
