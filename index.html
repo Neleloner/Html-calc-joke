@@ -1,0 +1,146 @@
+<DOCTYPE html>
+	<html>
+
+	<head>
+		<title>The calculator thing</title>
+	</head>
+
+
+	<body>
+		<h1>Enter values to process with a NASA pc</h1>
+
+		<hr>
+		<p>Value 1:</p>
+		<input type="text" id="value1" name="value1" placeholder="Value1">
+		<br><br>
+		<p>Value 2:</p>
+		<input type="text" id="value2" name="value2" placeholder="Value2">
+
+		<br>
+		<button id="Submit" onclick="submit()">Submit data</button>
+		<hr>
+		<p>The result will be here:</p>
+		<p id="Paid_result"></p>
+
+		<div id="Pay">
+			<p>Payment methond:</p>
+			<button id="Pass" onclick="pass()">Yes</button>
+			<button onclick="fail()">No</button>
+			<button onclick="fail()">Both</button>
+			<button onclick="fail()">None</button>
+		</div>
+		<br>
+
+		<div id="Failed">
+			<iframe src='https://gifdb.com/gif/man-in-suit-standing-at-microphone-57oo22xr77y11ei1.html?embed=true'
+				width='128' height='192' frameborder='0' allowfullscreen></iframe>
+			<p style="font-size: 200%; color: red; background-color: rgb(94, 0, 0)">Try another option :></p>
+		</div>
+
+		<div id="Continue_Payment">
+			<details>
+				<summary>Pay 20$ in crypto on this wallet (Click to reveal)</summary>
+				<p><b>bc1qsw6tc4yely5yral5kvpxxcwked22hujan3ayea</b></p>
+				<details>
+					<summary><button onclick="Payment_Process();">Confirm</summary>
+					<p>By pressing "Confirm" i agree that i have paid the money on the wallet</p>
+					<div class="fake-recaptcha"></div>
+				</details>
+			</details>
+		</div>
+		<div id="Payment_Process_Msg">
+			<div id="ascii-loader"></div>
+		</div>
+
+		<div id="Payment_LazyDev">
+			<p>The developer was lazy so the payment checking function was not implemented, thanks for the donation if u
+				paid btw</p>
+			<p>Ok, to recive the result u need to pass the robot verefication</p>
+			<button style="width:300; height:150;" onclick="I_am_a_robot();">I am a <s>not</s> robot</button>
+			<p style="font-size: 9px;">Hint: Check lower</p>
+			<p style="font-size: 5000%;">ㅤ</p>
+			<p>Why are u still going?</p>
+			<p style="font-size: 5000%;">ㅤ</p>
+			<p>There is nothing there :></p>
+			<p style="font-size: 10000%;">ㅤ</p>
+			<hr>
+			<p style="color:crimson; font-size:500%;"><b></b>STOP RIGHT NOW</p>
+			<p style="font-size: 5000%;">ㅤ</p>
+			<p style="color:crimson; font-size:500%;"><b></b>THIS IS THE LAST WARNING</p>
+			<p style="font-size: 7500%;">ㅤ</p>
+			<p style="color:crimson; font-size:500%;">Are you still going ?!</p>
+			<p style="font-size: 10000%;">ㅤ</p>
+			<p style="color:green; font-size:500%;">Fine... You deserve it for your hard work...</p>
+			<button style="width:150; height:75;">I am a not robot</button>
+		</div>
+
+		<div id="Robot_true">
+			<iframe src='https://gifdb.com/gif/man-in-suit-standing-at-microphone-57oo22xr77y11ei1.html?embed=true'
+				width='128' height='192' frameborder='0' allowfullscreen></iframe>
+			<p style="font-size: 200%; color: red; background-color: rgb(94, 0, 0)">Oh come on you pressed "I AM A
+				ROBOT"</p>
+		</div>
+
+		<script>
+			const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+			document.getElementById("Failed").style.display = "none";
+			document.getElementById("Pay").style.display = "none";
+			document.getElementById("Continue_Payment").style.display = "none";
+			document.getElementById("Payment_Process_Msg").style.display = "none";
+			document.getElementById("Payment_LazyDev").style.display = "none";
+			document.getElementById("Robot_true").style.display = "none";
+			function submit() {
+				console.log("Submitting data");
+				document.getElementById("Failed").style.display = "none";
+				document.getElementById("Continue_Payment").style.display = "none";
+				document.getElementById("Pay").style.display = "inline-block";
+			}
+			async function fail() {
+				console.log("Failed!");
+				document.getElementById("Failed").style.display = "inline-block";
+				await delay(3000);
+				document.getElementById("Failed").style.display = "none";
+				document.getElementById("Pay").style.display = "none";
+				document.getElementById("Continue_Payment").style.display = "none";
+			}
+			function pass() {
+				console.log("Pass!");
+				document.getElementById("Continue_Payment").style.display = "inline-block";
+				document.getElementById("Failed").style.display = "none";
+				document.getElementById("Pay").style.display = "none";
+			}
+			async function Payment_Process() {
+				console.log("Payment processing..");
+				document.getElementById("Payment_Process_Msg").style.display = "inline-block";
+				await delay(3000);
+				document.getElementById("Payment_Process_Msg").style.display = "none";
+				document.getElementById("Payment_LazyDev").style.display = "inline-block";
+			}
+			async function I_am_a_robot() {
+				console.log("User failed the rebot check")
+				document.getElementById("Robot_true").style.display = "inline-block";
+				document.getElementById("Payment_LazyDev").style.display = "none";
+				await delay(3000);
+				document.getElementById("Failed").style.display = "none";
+				document.getElementById("Pay").style.display = "none";
+				document.getElementById("Continue_Payment").style.display = "none";
+				document.getElementById("Payment_Process_Msg").style.display = "none";
+				document.getElementById("Payment_LazyDev").style.display = "none";
+				document.getElementById("Robot_true").style.display = "none";
+			}
+		</script>
+		<script>
+			const loader = document.getElementById('ascii-loader');
+			const frames = ['.', '..', '...'];
+			let i = 0;
+
+			setInterval(() => {
+				loader.textContent = `Working on it${frames[i]}`;
+				i = (i + 1) % frames.length;
+			}, 500);
+		</script>
+
+	</body>
+
+	</html>
